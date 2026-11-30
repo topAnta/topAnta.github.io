@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anta Top — Portfolio</title>
+<meta name="description" content="Anta Top — Soutien technique en informatique, Collège Boréal, Toronto. Développement web, réseautique et administration des systèmes.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anta Top — Portfolio">
+<meta property="og:description" content="Soutien technique en informatique · Développement web, réseautique et administration des systèmes · Toronto">
+<meta property="og:url" content="https://topanta.github.io/">
+<meta property="og:image" content="https://topanta.github.io/img/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* ====== Couleurs — modifiez ici ====== */
+:root{
+  --navy:#0A1630; --navy-2:#11214A; --navy-3:#1A2E5E;
+  --blue:#2F6BFF; --blue-2:#5B8CFF; --cyan:#38D6FF;
+  --white:#FFFFFF; --paper:#F5F7FC; --ink:#0E1A33; --muted:#5B6782; --line:#E2E7F2;
+  --radius:16px;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --display:'Space Grotesk','Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--font);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+
+/* ====== Bilingue : chaque texte existe en <span lang="fr"> et <span lang="en"> ====== */
+html[data-lang="fr"] [lang="en"]:not(html),html[data-lang="en"] [lang="fr"]:not(html){display:none!important}
+
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono)}
+
+/* Nav */
+header.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+header.nav.solid{background:rgba(10,22,48,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{font-family:var(--display);font-weight:700;color:#fff;text-decoration:none;font-size:1.15rem;letter-spacing:-.01em}
+.logo b{color:var(--cyan)}
+.nav ul{display:flex;gap:26px;list-style:none}
+.nav ul a{color:#C9D4EE;text-decoration:none;font-size:.92rem;font-weight:500;transition:color .2s}
+.nav ul a:hover{color:#fff}
+.right{display:flex;align-items:center;gap:10px}
+.lang{display:flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px}
+.lang button{font:600 .78rem var(--font);color:#C9D4EE;background:none;border:0;padding:6px 12px;border-radius:999px;cursor:pointer;letter-spacing:.04em}
+.lang button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer;padding:4px 8px}
+
+/* Hero */
+.hero{background:radial-gradient(1000px 500px at 85% 10%,rgba(47,107,255,.35),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(56,214,255,.12),transparent 60%),var(--navy);color:#fff;padding:150px 0 110px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000 30%,transparent)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .9fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:500 .8rem var(--mono);color:var(--cyan);background:rgba(56,214,255,.08);border:1px solid rgba(56,214,255,.25);padding:6px 12px;border-radius:999px}
+.dot{width:8px;height:8px;border-radius:50%;background:#3BE38A;box-shadow:0 0 0 4px rgba(59,227,138,.18)}
+.hero h1{font-family:var(--display);font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.04;letter-spacing:-.03em;margin:22px 0 18px}
+.hero h1 span.accent{color:var(--blue-2)}
+.hero p.lead{font-size:1.12rem;color:#C9D4EE;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:.95rem;padding:13px 22px;border-radius:12px;transition:transform .2s,background .2s,box-shadow .2s}
+.btn.primary{background:var(--blue);color:#fff;box-shadow:0 10px 30px -10px rgba(47,107,255,.8)}
+.btn.primary:hover{background:#2459e0;transform:translateY(-2px)}
+.btn.ghost{border:1px solid rgba(255,255,255,.22);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.term{background:#071022;border:1px solid rgba(255,255,255,.1);border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);overflow:hidden;font:500 .84rem/1.75 var(--mono)}
+.term .bar{display:flex;gap:6px;padding:12px 14px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.06)}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:#FF5F57}.term .bar i:nth-child(2){background:#FEBC2E}.term .bar i:nth-child(3){background:#28C840}
+.term pre{padding:18px 20px;color:#C9D4EE;white-space:pre-wrap}
+.term .k{color:var(--cyan)}.term .s{color:#9BE58A}.term .c{color:#6B7A9E}
+.caret{display:inline-block;width:8px;height:1em;background:var(--cyan);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* Sections */
+section{padding:100px 0}
+.kicker{font:500 .8rem var(--mono);color:var(--blue);letter-spacing:.08em;text-transform:uppercase}
+h2{font-family:var(--display);font-size:clamp(2rem,4vw,2.8rem);letter-spacing:-.02em;line-height:1.1;margin:10px 0 18px;color:var(--navy)}
+.sub{color:var(--muted);max-width:640px;font-size:1.05rem}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:start;margin-top:36px}
+.about-grid p{font-size:1.08rem;color:#2A3653}
+.facts{display:grid;gap:14px}
+.fact{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+.fact .ic{flex:none;width:40px;height:40px;border-radius:10px;background:rgba(47,107,255,.1);color:var(--blue);display:grid;place-items:center}
+.fact small{display:block;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.fact strong{font-weight:600}
+
+/* Skills */
+#competences{background:#fff}
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.skill{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--paper);transition:transform .25s,border-color .25s,box-shadow .25s}
+.skill:hover{transform:translateY(-4px);border-color:rgba(47,107,255,.4);box-shadow:0 20px 40px -24px rgba(10,22,48,.35)}
+.skill .ic{width:46px;height:46px;border-radius:12px;background:var(--navy);color:var(--cyan);display:grid;place-items:center;margin-bottom:16px}
+.skill h3{font-family:var(--display);font-size:1.12rem;color:var(--navy);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 .76rem var(--mono);background:#fff;border:1px solid var(--line);color:#2A3653;padding:4px 9px;border-radius:7px}
+
+/* Projects */
+.projects{display:grid;gap:34px;margin-top:44px}
+.proj{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr;box-shadow:0 24px 50px -36px rgba(10,22,48,.35)}
+.proj:nth-child(even) .media{order:2}
+.media{background:var(--navy);padding:22px;display:grid;gap:12px;align-content:center}
+.media.grid2{grid-template-columns:1fr 1fr}
+.media.grid3{grid-template-columns:repeat(3,1fr)}
+.shot{position:relative;border-radius:10px;overflow:hidden;cursor:zoom-in;border:1px solid rgba(255,255,255,.1);background:#0d1c3d}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.shot:hover img{transform:scale(1.04)}
+.shot.wide{grid-column:1/-1}
+.shot.tall img{aspect-ratio:3/4}
+.shot figcaption{position:absolute;left:8px;bottom:8px;font:500 .7rem var(--mono);color:#fff;background:rgba(7,16,34,.78);padding:3px 8px;border-radius:6px}
+.body{padding:38px 40px}
+.tag{display:inline-block;font:600 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--blue);background:rgba(47,107,255,.08);padding:5px 10px;border-radius:6px}
+.proj h3{font-family:var(--display);font-size:1.7rem;color:var(--navy);margin:14px 0 6px;letter-spacing:-.01em}
+.role{color:var(--muted);font-size:.92rem;margin-bottom:14px}
+.proj p{color:#2A3653}
+.proj ul.points{margin:16px 0 0 0;list-style:none;display:grid;gap:8px}
+.proj ul.points li{padding-left:22px;position:relative;font-size:.95rem;color:#2A3653}
+.proj ul.points li::before{content:"";position:absolute;left:2px;top:.62em;width:10px;height:2px;background:var(--blue)}
+.proj .chips{margin-top:20px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.links a{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:.88rem;text-decoration:none;padding:9px 15px;border-radius:10px;border:1px solid var(--line);color:var(--navy);transition:all .2s}
+.links a:hover{border-color:var(--blue);color:var(--blue)}
+.links a.main{background:var(--navy);color:#fff;border-color:var(--navy)}
+.links a.main:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.note{margin-top:16px;font-size:.84rem;color:var(--muted);border-left:3px solid var(--line);padding-left:12px}
+
+/* Achievements */
+#realisations{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+#realisations h2{color:#fff}
+#realisations .sub{color:#A9B6D6}
+.award{margin-top:40px;display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;background:linear-gradient(135deg,var(--navy-3),var(--navy-2));border:1px solid rgba(91,140,255,.3);border-radius:22px;padding:36px}
+.medal{width:96px;height:96px;border-radius:24px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#fff;box-shadow:0 18px 40px -14px rgba(47,107,255,.8)}
+.award h3{font-family:var(--display);font-size:1.5rem;margin-bottom:8px}
+.award p{color:#C9D4EE}
+.award .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.award .meta span{font:500 .76rem var(--mono);color:var(--cyan);border:1px solid rgba(56,214,255,.3);padding:4px 10px;border-radius:999px}
+
+/* Contact */
+.contact-card{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:44px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.contact-card h3{font-family:var(--display);font-size:1.7rem;color:var(--navy);margin-bottom:10px}
+.clinks{display:grid;gap:12px}
+.clink{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;text-decoration:none;transition:all .2s}
+.clink:hover{border-color:var(--blue);transform:translateX(4px)}
+.clink .ic{width:42px;height:42px;border-radius:11px;background:var(--navy);color:#fff;display:grid;place-items:center;flex:none}
+.clink small{display:block;color:var(--muted);font-size:.78rem}
+.clink strong{font-weight:600;color:var(--navy);word-break:break-all}
+footer{background:var(--navy);color:#8C9AC0;font-size:.85rem;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;background:rgba(5,10,24,.92);z-index:100;display:none;align-items:center;justify-content:center;padding:30px;flex-direction:column;gap:14px}
+.lb.open{display:flex}
+.lb img{max-height:84vh;max-width:94vw;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb p{color:#C9D4EE;font-size:.9rem;text-align:center}
+.lb button{position:absolute;top:18px;right:22px;background:rgba(255,255,255,.1);border:0;color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.4rem;cursor:pointer}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.caret{animation:none}}
+
+/* Responsive */
+@media (max-width:980px){
+  .hero .wrap,.about-grid,.contact-card{grid-template-columns:1fr}
+  .skills{grid-template-columns:1fr 1fr}
+  .proj{grid-template-columns:1fr}
+  .proj:nth-child(even) .media{order:0}
+}
+@media (max-width:760px){
+  .nav ul{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--navy);padding:8px 24px 18px;border-top:1px solid rgba(255,255,255,.08)}
+  .nav ul.open{display:flex}
+  .nav ul a{display:block;padding:12px 0}
+  .burger{display:block}
+  .hero{padding:120px 0 80px}
+  section{padding:72px 0}
+  .skills{grid-template-columns:1fr}
+  .body{padding:28px 24px}
+  .media.grid3{grid-template-columns:1fr 1fr}
+  .award{grid-template-columns:1fr;padding:28px}
+  .contact-card{padding:28px}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-2h14v2"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-lang" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L22 14l-8 8-2.3-2.3a4 4 0 0 0-5-5L2 10l8-8Z"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#accueil" class="logo">Anta<b>.</b>Top</a>
+    <ul id="menu">
+      <li><a href="#apropos"><span lang="fr">À propos</span><span lang="en">About</span></a></li>
+      <li><a href="#competences"><span lang="fr">Compétences</span><span lang="en">Skills</span></a></li>
+      <li><a href="#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a></li>
+      <li><a href="#realisations"><span lang="fr">Réalisations</span><span lang="en">Achievements</span></a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Langue / Language">
+        <button data-set="fr" aria-pressed="true">FR</button>
+        <button data-set="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ ACCUEIL ============ -->
+<section class="hero" id="accueil">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><span class="dot"></span><span lang="fr">Disponible pour un emploi ou un stage en TI</span><span lang="en">Open to IT jobs &amp; internships</span></span>
+      <h1>Anta Top<br><span class="accent"><span lang="fr">Soutien informatique</span><span lang="en">IT Support</span></span> &amp; <span lang="fr">développement</span><span lang="en">development</span></h1>
+      <p class="lead"><span lang="fr">Étudiante en soutien technique en informatique au Collège Boréal, à Toronto. Profil junior polyvalent : développement web, réseautique et administration des systèmes.</span><span lang="en">IT Technical Support student at Collège Boréal in Toronto. A versatile junior profile: web development, networking and systems administration.</span></p>
+      <div class="cta">
+        <a href="#projets" class="btn primary"><span lang="fr">Voir mes projets</span><span lang="en">View my projects</span> →</a>
+        <a href="#contact" class="btn ghost"><span lang="fr">Me contacter</span><span lang="en">Contact me</span></a>
+      </div>
+    </div>
+    <div class="term reveal" aria-hidden="true">
+      <div class="bar"><i></i><i></i><i></i></div>
+<pre><span class="c"># anta@portfolio</span>
+<span class="k">$</span> whoami
+Anta Top — IT Support · Toronto, ON
+<span class="k">$</span> cat stack.txt
+<span class="s">web</span>      HTML · CSS · JavaScript · PHP
+<span class="s">data</span>     MariaDB · API REST · PDO
+<span class="s">systems</span>  Linux · Windows Server · AD
+<span class="s">network</span>  VLAN · OSPF · NAT · DHCP
+<span class="s">virt</span>     Proxmox VE · VirtualBox
+<span class="k">$</span> <span class="caret"></span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============ À PROPOS ============ -->
+<section id="apropos">
+  <div class="wrap">
+    <span class="kicker">01 · <span lang="fr">À propos</span><span lang="en">About me</span></span>
+    <h2><span lang="fr">Transformer des idées en solutions concrètes</span><span lang="en">Turning ideas into practical solutions</span></h2>
+    <div class="about-grid">
+      <div class="reveal">
+        <p lang="fr">Je suis étudiante en soutien technique en informatique au Collège Boréal, à Toronto. Passionnée par les technologies et la résolution de problèmes, je développe mes compétences à travers des projets pratiques en développement web, bases de données, réseautique et administration des systèmes.</p>
+        <p lang="fr" style="margin-top:14px">J'aime transformer des idées en solutions concrètes, apprendre de nouvelles technologies et relever des défis techniques. Mon objectif est de continuer à développer mon expérience dans le domaine des technologies de l'information et de contribuer à des projets utiles et innovants.</p>
+        <p lang="en">I am an IT Technical Support student at Collège Boréal in Toronto. Passionate about technology and problem-solving, I develop my skills through hands-on projects in web development, databases, networking, and systems administration.</p>
+        <p lang="en" style="margin-top:14px">I enjoy turning ideas into practical solutions, learning new technologies, and solving technical challenges. My goal is to continue building experience in IT and contribute to useful and innovative projects.</p>
+      </div>
+      <div class="facts reveal">
+        <div class="fact"><div class="ic"><svg width="20" height="20"><use href="#i-cap"/></svg></div><div><small><span lang="fr">Formation</span><span lang="en">Education</span></small><strong><span lang="fr">Soutien technique en informatique</span><span lang="en">IT Technical Support</span></strong><br>Collège Boréal</div></div>
+        <div class="fact"><div class="ic"><svg width="20" height="20"><use href="#i-pin"/></svg></div><div><small><span lang="fr">Localisation</span><span lang="en">Location</span></small><strong>Toronto, Ontario, Canada</strong></div></div>
+        <div class="fact"><div class="ic"><svg width="20" height="20"><use href="#i-lang"/></svg></div><div><small><span lang="fr">Langues</span><span lang="en">Languages</span></small><strong><span lang="fr">Français · Anglais</span><span lang="en">French · English</span></strong></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPÉTENCES ============ -->
+<section id="competences">
+  <div class="wrap">
+    <span class="kicker">02 · <span lang="fr">Compétences</span><span lang="en">Skills</span></span>
+    <h2><span lang="fr">Une boîte à outils polyvalente</span><span lang="en">A versatile toolkit</span></h2>
+    <p class="sub"><span lang="fr">Des compétences mises en pratique dans des projets réels et des laboratoires techniques.</span><span lang="en">Skills applied in real projects and hands-on technical labs.</span></p>
+    <div class="skills">
+      <div class="skill reveal"><div class="ic"><svg width="22" height="22"><use href="#i-code"/></svg></div>
+        <h3><span lang="fr">Développement web</span><span lang="en">Web development</span></h3>
+        <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">NativeScript</span><span class="chip">PHP</span><span class="chip">API REST</span><span class="chip">UI / UX</span></div></div>
+      <div class="skill reveal"><div class="ic"><svg width="22" height="22"><use href="#i-server"/></svg></div>
+        <h3><span lang="fr">Systèmes &amp; virtualisation</span><span lang="en">Systems &amp; virtualization</span></h3>
+        <div class="chips"><span class="chip">Windows Server</span><span class="chip">Active Directory</span><span class="chip">GPO</span><span class="chip">PowerShell</span><span class="chip">Linux</span><span class="chip">Apache</span><span class="chip">Proxmox VE</span><span class="chip">VirtualBox</span></div></div>
+      <div class="skill reveal"><div class="ic"><svg width="22" height="22"><use href="#i-net"/></svg></div>
+        <h3><span lang="fr">Réseautique</span><span lang="en">Networking</span></h3>
+        <div class="chips"><span class="chip">Cisco Packet Tracer</span><span class="chip">VLAN</span><span class="chip">Trunking</span><span class="chip">DHCP</span><span class="chip">DNS</span><span class="chip">NAT</span><span class="chip">OSPF</span><span class="chip">STP</span><span class="chip">VoIP · QoS</span></div></div>
+      <div class="skill reveal"><div class="ic"><svg width="22" height="22"><use href="#i-db"/></svg></div>
+        <h3><span lang="fr">Données &amp; soutien</span><span lang="en">Data &amp; support</span></h3>
+        <div class="chips"><span class="chip">MariaDB</span><span class="chip">SQL</span><span class="chip">PDO</span><span class="chip">JSON</span><span class="chip">NTFS / SMB</span><span class="chip"><span lang="fr">Dépannage</span><span lang="en">Troubleshooting</span></span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJETS ============ -->
+<section id="projets">
+  <div class="wrap">
+    <span class="kicker">03 · <span lang="fr">Projets</span><span lang="en">Projects</span></span>
+    <h2><span lang="fr">Projets sélectionnés</span><span lang="en">Selected projects</span></h2>
+    <p class="sub"><span lang="fr">Cinq projets, du commerce électronique à l'infrastructure d'entreprise. Cliquez sur une capture pour l'agrandir.</span><span lang="en">Five projects, from e-commerce to enterprise infrastructure. Click any screenshot to enlarge it.</span></p>
+
+    <div class="projects">
+
+      <!-- AfriMarché -->
+      <article class="proj reveal">
+        <div class="media grid2">
+          <figure class="shot tall" data-cap-fr="Application AfriMarché — accueil et catalogue" data-cap-en="AfriMarché app — home and catalogue"><img src="img/afri-app.jpg" alt="Écran d'accueil de l'application AfriMarché" loading="lazy"><figcaption><span lang="fr">Application</span><span lang="en">App</span></figcaption></figure>
+          <div style="display:grid;gap:12px;align-content:start">
+            <figure class="shot" data-cap-fr="Réponse JSON de l'API GET /api/produits.php" data-cap-en="JSON response from GET /api/produits.php"><img src="img/afri-api.jpg" alt="Réponse JSON de l'API produits" loading="lazy"><figcaption>GET /api</figcaption></figure>
+            <figure class="shot" data-cap-fr="Commande enregistrée via POST /api/commandes.php et vérification dans MariaDB" data-cap-en="Order saved via POST /api/commandes.php and verified in MariaDB"><img src="img/afri-db.jpg" alt="Terminal montrant les tables MariaDB et une commande" loading="lazy"><figcaption>MariaDB</figcaption></figure>
+            <figure class="shot" data-cap-fr="VM Kali Linux hébergée sur Proxmox VE (adresse IP masquée)" data-cap-en="Kali Linux VM hosted on Proxmox VE (IP address hidden)"><img src="img/afri-vm.jpg" alt="Console de la VM Kali Linux" loading="lazy"><figcaption>Proxmox VM</figcaption></figure>
+          </div>
+        </div>
+        <div class="body">
+          <span class="tag">Full-stack · Mobile · Infra</span>
+          <h3>AfriMarché</h3>
+          <p class="role"><span lang="fr">Application mobile et prototype web de marketplace</span><span lang="en">Marketplace mobile app and web prototype</span></p>
+          <p lang="fr">Une marketplace qui met en valeur les produits de coopératives artisanales africaines : 14 produits et 7 coopératives, avec un back-end que j'héberge moi-même.</p>
+          <p lang="en">A marketplace showcasing products from African artisan cooperatives: 14 products and 7 cooperatives, with a back end I host myself.</p>
+          <ul class="points">
+            <li><span lang="fr">Application mobile en NativeScript / JavaScript et prototype web HTML, CSS, JavaScript</span><span lang="en">Mobile app in NativeScript / JavaScript, plus an HTML, CSS, JavaScript web prototype</span></li>
+            <li><span lang="fr">API REST en PHP (PDO) : <code class="mono">GET /api/produits.php</code> et <code class="mono">POST /api/commandes.php</code></span><span lang="en">PHP REST API (PDO): <code class="mono">GET /api/produits.php</code> and <code class="mono">POST /api/commandes.php</code></span></li>
+            <li><span lang="fr">Base MariaDB de cinq tables; prix recalculés côté serveur à partir de la base</span><span lang="en">Five-table MariaDB database; prices recalculated server-side from the database</span></li>
+            <li><span lang="fr">Serveur Proxmox VE avec VM Kali Linux, Apache, PHP et MariaDB</span><span lang="en">Proxmox VE server running a Kali Linux VM with Apache, PHP and MariaDB</span></li>
+            <li><span lang="fr">Conversion CFA / EUR / USD via ExchangeRate-API, catalogue de secours hors connexion prévu</span><span lang="en">CFA / EUR / USD conversion via ExchangeRate-API, with a planned offline fallback catalogue</span></li>
+          </ul>
+          <div class="chips"><span class="chip">JavaScript</span><span class="chip">NativeScript</span><span class="chip">HTML/CSS</span><span class="chip">PHP</span><span class="chip">PDO</span><span class="chip">MariaDB</span><span class="chip">Apache</span><span class="chip">Linux</span><span class="chip">Proxmox VE</span></div>
+          <div class="links"><a class="main" href="https://github.com/topAnta/AfriMarche" target="_blank" rel="noopener"><svg width="16" height="16"><use href="#i-gh"/></svg> GitHub</a></div>
+        </div>
+      </article>
+
+      <!-- SUNU STYLE -->
+      <article class="proj reveal">
+        <div class="media">
+          <figure class="shot wide" data-cap-fr="SUNU STYLE — fiches produits et commande" data-cap-en="SUNU STYLE — product cards and ordering"><img src="img/sunu.jpg" alt="Page de produits du site SUNU STYLE" loading="lazy"><figcaption>sunu-style.vercel.app</figcaption></figure>
+        </div>
+        <div class="body">
+          <span class="tag">E-commerce</span>
+          <h3>SUNU STYLE</h3>
+          <p class="role"><span lang="fr">Fondatrice et développeuse</span><span lang="en">Founder and developer</span></p>
+          <p lang="fr">Un site de commerce électronique consacré à la mode sénégalaise, créé pour aider une activité familiale de vente de vêtements à présenter ses produits en ligne et à toucher une clientèle plus large.</p>
+          <p lang="en">An e-commerce site dedicated to Senegalese fashion, built to help a family clothing business present its products online and reach a wider audience.</p>
+          <ul class="points">
+            <li><span lang="fr">Identité visuelle vert profond et or</span><span lang="en">Deep green and gold visual identity</span></li>
+            <li><span lang="fr">Catégories : femmes, hommes, chaussures, hijabs et accessoires</span><span lang="en">Categories: women, men, shoes, hijabs and accessories</span></li>
+            <li><span lang="fr">Navigation, recherche et panier</span><span lang="en">Navigation, search and shopping cart</span></li>
+          </ul>
+          <div class="chips"><span class="chip"><span lang="fr">Développement web</span><span lang="en">Web development</span></span><span class="chip"><span lang="fr">Conception d'interface</span><span lang="en">UI design</span></span><span class="chip">UX</span><span class="chip">E-commerce</span><span class="chip"><span lang="fr">Gestion de projet</span><span lang="en">Project organization</span></span></div>
+          <div class="links">
+            <a class="main" href="https://sunu-style.vercel.app" target="_blank" rel="noopener"><svg width="16" height="16"><use href="#i-ext"/></svg> <span lang="fr">Voir le site</span><span lang="en">Live site</span></a>
+            <a href="https://github.com/topAnta/Sunu-Style" target="_blank" rel="noopener"><svg width="16" height="16"><use href="#i-gh"/></svg> GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Windows Server -->
+      <article class="proj reveal">
+        <div class="media grid3">
+          <figure class="shot tall" data-cap-fr="Installation du rôle AD DS avec PowerShell" data-cap-en="Installing the AD DS role with PowerShell"><img src="img/ws-23.jpg" alt="Installation d'Active Directory Domain Services" loading="lazy"><figcaption>AD DS</figcaption></figure>
+          <figure class="shot tall" data-cap-fr="Partages départementaux et permissions NTFS par groupe de sécurité" data-cap-en="Departmental shares and NTFS permissions per security group"><img src="img/ws-09.jpg" alt="Partages SMB et permissions NTFS" loading="lazy"><figcaption>SMB · NTFS</figcaption></figure>
+          <figure class="shot tall" data-cap-fr="Stratégies de groupe du domaine et gpupdate /force" data-cap-en="Domain Group Policy Objects and gpupdate /force"><img src="img/ws-16.jpg" alt="Liste des GPO du domaine" loading="lazy"><figcaption>GPO</figcaption></figure>
+          <figure class="shot tall" data-cap-fr="GPO de lecteurs réseau (Drive Maps)" data-cap-en="Network drive mapping GPO (Drive Maps)"><img src="img/ws-15.jpg" alt="Éditeur de GPO — Drive Maps" loading="lazy"><figcaption>Drive Maps</figcaption></figure>
+          <figure class="shot tall" data-cap-fr="Stratégie de mot de passe du domaine" data-cap-en="Domain password policy"><img src="img/ws-11.jpg" alt="Stratégie de mot de passe" loading="lazy"><figcaption><span lang="fr">Mot de passe</span><span lang="en">Password policy</span></figcaption></figure>
+          <figure class="shot tall" data-cap-fr="Gestionnaire de serveur — Windows Server" data-cap-en="Server Manager — Windows Server"><img src="img/ws-02.jpg" alt="Gestionnaire de serveur" loading="lazy"><figcaption>Server Manager</figcaption></figure>
+        </div>
+        <div class="body">
+          <span class="tag"><span lang="fr">Administration système</span><span lang="en">Systems administration</span></span>
+          <h3>Infrastructure Windows Server — TechVentures</h3>
+          <p class="role"><span lang="fr">Laboratoire d'infrastructure d'entreprise sur VirtualBox</span><span lang="en">Enterprise infrastructure lab on VirtualBox</span></p>
+          <p lang="fr">Mise en place d'un environnement Windows d'entreprise complet à l'aide de machines virtuelles.</p>
+          <p lang="en">Building a complete enterprise Windows environment with virtual machines.</p>
+          <ul class="points">
+            <li><span lang="fr">DC01 : Active Directory Domain Services et DNS</span><span lang="en">DC01: Active Directory Domain Services and DNS</span></li>
+            <li><span lang="fr">Unités organisationnelles, utilisateurs et groupes de sécurité</span><span lang="en">Organizational units, users and security groups</span></li>
+            <li><span lang="fr">Service DHCP sur SRV01; partages et permissions sur FS01</span><span lang="en">DHCP service on SRV01; shares and permissions on FS01</span></li>
+            <li><span lang="fr">Quatre stratégies de groupe (GPO)</span><span lang="en">Four Group Policy Objects (GPOs)</span></li>
+            <li><span lang="fr">Jonction d'un poste Windows 11 au domaine, vérifiée avec <code class="mono">whoami</code>, <code class="mono">nltest</code> et <code class="mono">gpresult</code></span><span lang="en">Windows 11 client joined to the domain, verified with <code class="mono">whoami</code>, <code class="mono">nltest</code> and <code class="mono">gpresult</code></span></li>
+          </ul>
+          <div class="chips"><span class="chip">Windows Server 2022/2025</span><span class="chip">Active Directory</span><span class="chip">DNS</span><span class="chip">DHCP</span><span class="chip">GPO</span><span class="chip">SMB</span><span class="chip">NTFS</span><span class="chip">Windows 11</span><span class="chip">PowerShell</span><span class="chip">VirtualBox</span></div>
+        </div>
+      </article>
+
+      <!-- StudLife -->
+      <article class="proj reveal">
+        <div class="media">
+          <figure class="shot wide" data-cap-fr="StudLife — écran d'accueil : logements, aide et budget" data-cap-en="StudLife — home screen: housing, support and budget"><img src="img/studlife.jpg" alt="Écran d'accueil de StudLife" loading="lazy" style="max-height:560px;object-fit:contain;background:#fdeee4"><figcaption>StudLife</figcaption></figure>
+        </div>
+        <div class="body">
+          <span class="tag"><span lang="fr">Produit · Entrepreneuriat</span><span lang="en">Product · Entrepreneurship</span></span>
+          <h3>StudLife</h3>
+          <p class="role"><span lang="fr">Initiative numérique pour les étudiants internationaux au Canada</span><span lang="en">Digital initiative for international students in Canada</span></p>
+          <p lang="fr">Une plateforme qui regroupe en un seul endroit les besoins des étudiants internationaux et répond à des difficultés concrètes d'intégration et d'accès aux ressources.</p>
+          <p lang="en">A platform that brings international students' needs together in one place, addressing real challenges with integration and access to resources.</p>
+          <ul class="points">
+            <li><span lang="fr">Accueil, communauté, événements, logement et profil</span><span lang="en">Home, community, events, housing and profile</span></li>
+            <li><span lang="fr">Prototype interactif : annonces de logement, filtres et favoris</span><span lang="en">Interactive prototype: housing listings, filters and favourites</span></li>
+            <li><span lang="fr">Interface bilingue français / anglais</span><span lang="en">Bilingual French / English interface</span></li>
+            <li><span lang="fr">Présenté à la Semaine des affaires et de l'entrepreneuriat du Collège Boréal</span><span lang="en">Presented at Collège Boréal's Business and Entrepreneurship Week</span></li>
+          </ul>
+          <div class="chips"><span class="chip"><span lang="fr">Conception d'application</span><span lang="en">App design</span></span><span class="chip"><span lang="fr">Prototypage</span><span lang="en">Prototyping</span></span><span class="chip">Front-end</span><span class="chip">UX</span><span class="chip"><span lang="fr">Entrepreneuriat</span><span lang="en">Entrepreneurship</span></span></div>
+          <div class="links"><a href="#realisations"><svg width="16" height="16"><use href="#i-award"/></svg> <span lang="fr">Voir la reconnaissance</span><span lang="en">See the recognition</span></a></div>
+        </div>
+      </article>
+
+      <!-- Réseautique -->
+      <article class="proj reveal">
+        <div class="media">
+          <figure class="shot wide" data-cap-fr="Topologie Packet Tracer — routage inter-VLAN (VLAN 20, 30, 40)" data-cap-en="Packet Tracer topology — inter-VLAN routing (VLANs 20, 30, 40)"><img src="img/packet-tracer.jpg" alt="Topologie de routage inter-VLAN dans Cisco Packet Tracer" loading="lazy" style="background:#fff"><figcaption>Inter-VLAN routing</figcaption></figure>
+        </div>
+        <div class="body">
+          <span class="tag"><span lang="fr">Réseautique</span><span lang="en">Networking</span></span>
+          <h3><span lang="fr">Laboratoires de réseautique</span><span lang="en">Networking labs</span></h3>
+          <p class="role">Cisco Packet Tracer</p>
+          <p lang="fr">Travaux pratiques de configuration et de compréhension des réseaux : conception de topologies, configuration des routeurs et commutateurs, puis vérification du bon fonctionnement.</p>
+          <p lang="en">Hands-on labs in configuring and understanding networks: designing topologies, configuring routers and switches, then verifying that everything works.</p>
+          <ul class="points">
+            <li><span lang="fr">VLAN, trunking et routage inter-VLAN</span><span lang="en">VLANs, trunking and inter-VLAN routing</span></li>
+            <li><span lang="fr">DHCP, NAT, OSPF et Spanning Tree</span><span lang="en">DHCP, NAT, OSPF and Spanning Tree</span></li>
+            <li><span lang="fr">Téléphonie IP (SIP, RTP, SCCP) et QoS</span><span lang="en">IP telephony (SIP, RTP, SCCP) and QoS</span></li>
+          </ul>
+          <div class="chips"><span class="chip">Packet Tracer</span><span class="chip">VLAN</span><span class="chip">Trunking</span><span class="chip">DHCP</span><span class="chip">NAT</span><span class="chip">OSPF</span><span class="chip">STP</span><span class="chip">VoIP</span><span class="chip">SIP · RTP · SCCP</span><span class="chip">QoS</span></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ RÉALISATIONS ============ -->
+<section id="realisations">
+  <div class="wrap">
+    <span class="kicker" style="color:var(--cyan)">04 · <span lang="fr">Réalisations</span><span lang="en">Achievements</span></span>
+    <h2><span lang="fr">Réalisations et distinctions</span><span lang="en">Achievements &amp; recognition</span></h2>
+    <div class="award reveal">
+      <div class="medal"><svg width="44" height="44"><use href="#i-award"/></svg></div>
+      <div>
+        <h3><span lang="fr">10 heures de mentorat avec HEC Montréal</span><span lang="en">10 hours of mentorship with HEC Montréal</span></h3>
+        <p lang="fr">J'ai présenté StudLife lors de la Semaine des affaires et de l'entrepreneuriat du Collège Boréal. Ma participation a été reconnue par un accès à 10 heures de mentorat avec HEC Montréal.</p>
+        <p lang="en">I presented StudLife at Collège Boréal's Business and Entrepreneurship Week. My participation was recognized with access to 10 hours of mentorship with HEC Montréal.</p>
+        <div class="meta"><span>StudLife</span><span>Collège Boréal</span><span>HEC Montréal</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap">
+    <span class="kicker">05 · Contact</span>
+    <h2><span lang="fr">Travaillons ensemble</span><span lang="en">Let's work together</span></h2>
+    <div class="contact-card reveal">
+      <div>
+        <h3><span lang="fr">À la recherche d'un poste en TI</span><span lang="en">Looking for an IT role</span></h3>
+        <p class="sub"><span lang="fr">Soutien technique, service d'assistance, administration des systèmes ou développement web : je suis ouverte aux emplois et stages dans la région de Toronto. N'hésitez pas à m'écrire.</span><span lang="en">Technical support, help desk, systems administration or web development: I am open to jobs and internships in the Toronto area. Feel free to reach out.</span></p>
+      </div>
+      <div class="clinks">
+        <a class="clink" href="mailto:antatop24@gmail.com"><span class="ic"><svg width="20" height="20"><use href="#i-mail"/></svg></span><span><small><span lang="fr">Courriel</span><span lang="en">Email</span></small><strong>antatop24@gmail.com</strong></span></a>
+        <a class="clink" href="https://www.linkedin.com/in/anta-top-5a5986388/" target="_blank" rel="noopener"><span class="ic"><svg width="20" height="20"><use href="#i-in"/></svg></span><span><small>LinkedIn</small><strong>in/anta-top</strong></span></a>
+        <a class="clink" href="https://github.com/topAnta" target="_blank" rel="noopener"><span class="ic"><svg width="20" height="20"><use href="#i-gh"/></svg></span><span><small>GitHub</small><strong>github.com/topAnta</strong></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Anta Top — Toronto, ON</span>
+    <span><span lang="fr">Soutien technique en informatique · Collège Boréal</span><span lang="en">IT Technical Support · Collège Boréal</span></span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Capture">
+  <button id="lbClose" aria-label="Fermer / Close">×</button>
+  <img id="lbImg" alt="">
+  <p id="lbCap"></p>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function setLang(l){
+    root.setAttribute('data-lang',l);root.setAttribute('lang',l);
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l)});
+    try{localStorage.setItem('lang',l)}catch(e){}
+  }
+  var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+  if(saved==='en'||saved==='fr')setLang(saved);
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.set)})});
+
+  var nav=document.getElementById('nav');
+  function onScroll(){nav.classList.toggle('solid',window.scrollY>30)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var menu=document.getElementById('menu'),burger=document.getElementById('burger');
+  burger.addEventListener('click',function(){var o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');burger.setAttribute('aria-expanded',false)})});
+
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  } else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+
+  var lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+  document.querySelectorAll('.shot').forEach(function(f){
+    f.tabIndex=0;f.setAttribute('role','button');
+    function open(){var i=f.querySelector('img');lbImg.src=i.src;lbImg.alt=i.alt;lbCap.textContent=f.getAttribute(root.dataset.lang==='en'?'data-cap-en':'data-cap-fr')||'';lb.classList.add('open')}
+    f.addEventListener('click',open);
+    f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+  });
+  function close(){lb.classList.remove('open')}
+  document.getElementById('lbClose').addEventListener('click',close);
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
+</script>
+</body>
+</html>
