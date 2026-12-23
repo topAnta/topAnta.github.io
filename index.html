@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 /* ====== Couleurs — modifiez ici ====== */
 :root{
@@ -186,6 +186,67 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .award{grid-template-columns:1fr;padding:28px}
   .contact-card{padding:28px}
 }
+
+/* ====== STYLE B-prune-et-rose ====== */
+:root{--hero:#EBDDF2;--hero-ink:#3B1140;--hero-soft:#68406D;--hero-line:rgba(59,17,64,.22);--pop:#D42A6B;--pop-ink:#FFFFFF;--btn:#3B1140;--btn-h:#571C5E;--btn-ink:#FFFFFF;
+--navy:#3B1140;--blue:#B41F58;--cyan:#D42A6B;--paper:#FFFFFF;--ink:#2E1931;--muted:#6E5672;--line:#E3D5E8;--card:#F7F1FA;--chip:#EFE4F4;--media:#EBDDF2;--award:#3B1140;--award-ink:#FFFFFF;--radius:28px;--r-btn:14px;
+--band:#D42A6B;--font:'Figtree',system-ui,sans-serif;--display:'Gabarito','Figtree',sans-serif}
+
+/* ====== Structure commune ====== */
+header.nav{position:absolute;background:var(--hero)}
+header.nav.solid{position:fixed;background:var(--hero);backdrop-filter:none;box-shadow:0 1px 0 var(--hero-line)}
+.logo,.burger{color:var(--hero-ink)}.logo b{color:var(--pop)}
+.nav ul a{color:var(--hero-soft)}.nav ul a:hover{color:var(--hero-ink)}
+.lang{background:none;border-color:var(--hero-line)}.lang button{color:var(--hero-soft)}
+.lang button[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink)}
+.hero{background:var(--hero);color:var(--hero-ink);padding:128px 0 0}
+.hero::before{display:none}
+.hero .wrap{grid-template-columns:1.15fr .95fr;gap:48px;align-items:center;min-height:560px}
+.eyebrow{font:600 .95rem var(--font);color:var(--hero-soft);background:none;border:0;padding:0}
+.dot{background:var(--pop);box-shadow:none}
+.hero h1{font-size:clamp(2.7rem,5.6vw,4.6rem);line-height:1.02;font-weight:700;text-wrap:balance}
+.hero h1 span.accent{color:inherit}.hero h1::first-line{color:var(--pop)}
+section{padding:76px 0}
+.hero p.lead{color:var(--hero-soft);font-size:1.15rem}
+.hero .wrap>div:first-child{padding-bottom:72px}
+.btn{border-radius:var(--r-btn)}
+.btn.primary{background:var(--btn);color:var(--btn-ink);box-shadow:none}.btn.primary:hover{background:var(--btn-h)}
+.btn.ghost{border:1.5px solid var(--hero-line);color:var(--hero-ink)}.btn.ghost:hover{background:var(--hero-line)}
+.screens{position:relative;align-self:end;height:540px;overflow:hidden}
+.phone{position:absolute;overflow:hidden;aspect-ratio:488/1000;border-radius:44px}
+.phone img{position:absolute;max-width:none;width:195.7%;left:-46.5%;top:-2.1%}
+.phone.p2{aspect-ratio:486/935;border-radius:34px}
+.phone.p2 img{width:196.5%;left:-41%;top:0}
+.p1{width:272px;left:0;top:24px;z-index:2}.p2{width:236px;right:0;top:110px}
+.band{height:14px;background:var(--band)}
+h2{font-weight:700;text-wrap:balance}
+.fact,.skill,.proj,.award,.contact-card,.clink{border-radius:var(--radius)}
+.facts{gap:0}.fact{background:none;border:0;border-top:1.5px solid var(--line);border-radius:0;padding:18px 0}
+.fact .ic{background:none;color:var(--blue);width:28px;height:28px}
+.fact small{text-transform:none;letter-spacing:0;font-size:.9rem}
+.skills{grid-template-columns:1fr;gap:0}
+.skill,.skill:hover{display:grid;grid-template-columns:34px 280px 1fr;gap:16px;align-items:center;background:none;border:0;border-top:1.5px solid var(--line);border-radius:0;padding:22px 0;transform:none;box-shadow:none}
+.skill .ic{background:none;color:var(--blue);width:28px;height:28px;margin:0}.skill h3{margin:0;font-size:1.25rem}
+.chip{font:500 .9rem var(--font);background:var(--chip);border:0;border-radius:var(--r-btn);padding:5px 11px;color:var(--ink)}
+.proj{box-shadow:none;border:0;background:var(--card)}
+.media{background:var(--media)}.shot{border:0;background:#fff;border-radius:8px}
+.tag{font:600 .92rem var(--font);text-transform:none;letter-spacing:0;background:none;padding:0;color:var(--blue)}
+.shot figcaption{font-family:var(--font);background:rgba(0,0,0,.72)}
+.links a{border-radius:var(--r-btn)}
+.about-grid p,.proj p,.proj ul.points li{color:var(--ink)}
+#realisations{background:var(--award);color:var(--award-ink)}#realisations h2{color:inherit}
+.award{background:none;border:0;padding:0;margin-top:28px}.award p{color:inherit}
+.medal{background:var(--pop);color:var(--pop-ink);box-shadow:none;border-radius:50%}
+.award .meta{display:none}
+.contact-card{background:none;border:0;padding:0;align-items:start}
+.clink{background:var(--card);border:0}.clink .ic{border-radius:var(--r-btn)}
+footer{background:var(--hero);color:var(--hero-soft)}
+.phone{animation:up .8s cubic-bezier(.2,.8,.2,1) both}.p2{animation-delay:.12s}
+@keyframes up{from{transform:translateY(60px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.phone{animation:none}}
+@media (max-width:980px){.hero .wrap{grid-template-columns:1fr;gap:0}.hero .wrap>div:first-child{padding-bottom:40px}.screens{height:420px;max-width:460px;width:100%;margin:0 auto}.skill,.skill:hover{grid-template-columns:34px 1fr}.skill .chips{grid-column:1/-1}}
+@media (max-width:760px){section{padding:56px 0}.nav ul{background:var(--hero);border-top-color:var(--hero-line)}.hero{padding-top:104px}.p1{width:220px;left:0}.p2{width:178px;top:90px}.screens{height:360px}.contact-card{padding:0}}
+#competences{background:#fff}.band{height:0}
 </style>
 </head>
 <body>
@@ -239,26 +300,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         <a href="#contact" class="btn ghost"><span lang="fr">Me contacter</span><span lang="en">Contact me</span></a>
       </div>
     </div>
-    <div class="term reveal" aria-hidden="true">
-      <div class="bar"><i></i><i></i><i></i></div>
-<pre><span class="c"># anta@portfolio</span>
-<span class="k">$</span> whoami
-Anta Top — IT Support · Toronto, ON
-<span class="k">$</span> cat stack.txt
-<span class="s">web</span>      HTML · CSS · JavaScript · PHP
-<span class="s">data</span>     MariaDB · API REST · PDO
-<span class="s">systems</span>  Linux · Windows Server · AD
-<span class="s">network</span>  VLAN · OSPF · NAT · DHCP
-<span class="s">virt</span>     Proxmox VE · VirtualBox
-<span class="k">$</span> <span class="caret"></span></pre>
+    <div class="screens">
+      <div class="phone p1"><img src="img/afri-app.jpg" alt="Application AfriMarché"></div>
+      <div class="phone p2"><img src="img/studlife.jpg" alt="Application StudLife"></div>
     </div>
   </div>
 </section>
+<div class="band" aria-hidden="true"></div>
 
 <!-- ============ À PROPOS ============ -->
 <section id="apropos">
   <div class="wrap">
-    <span class="kicker">01 · <span lang="fr">À propos</span><span lang="en">About me</span></span>
     <h2><span lang="fr">Transformer des idées en solutions concrètes</span><span lang="en">Turning ideas into practical solutions</span></h2>
     <div class="about-grid">
       <div class="reveal">
@@ -279,7 +331,6 @@ Anta Top — IT Support · Toronto, ON
 <!-- ============ COMPÉTENCES ============ -->
 <section id="competences">
   <div class="wrap">
-    <span class="kicker">02 · <span lang="fr">Compétences</span><span lang="en">Skills</span></span>
     <h2><span lang="fr">Une boîte à outils polyvalente</span><span lang="en">A versatile toolkit</span></h2>
     <p class="sub"><span lang="fr">Des compétences mises en pratique dans des projets réels et des laboratoires techniques.</span><span lang="en">Skills applied in real projects and hands-on technical labs.</span></p>
     <div class="skills">
@@ -302,7 +353,6 @@ Anta Top — IT Support · Toronto, ON
 <!-- ============ PROJETS ============ -->
 <section id="projets">
   <div class="wrap">
-    <span class="kicker">03 · <span lang="fr">Projets</span><span lang="en">Projects</span></span>
     <h2><span lang="fr">Projets sélectionnés</span><span lang="en">Selected projects</span></h2>
     <p class="sub"><span lang="fr">Cinq projets, du commerce électronique à l'infrastructure d'entreprise. Cliquez sur une capture pour l'agrandir.</span><span lang="en">Five projects, from e-commerce to enterprise infrastructure. Click any screenshot to enlarge it.</span></p>
 
@@ -436,7 +486,6 @@ Anta Top — IT Support · Toronto, ON
 <!-- ============ RÉALISATIONS ============ -->
 <section id="realisations">
   <div class="wrap">
-    <span class="kicker" style="color:var(--cyan)">04 · <span lang="fr">Réalisations</span><span lang="en">Achievements</span></span>
     <h2><span lang="fr">Réalisations et distinctions</span><span lang="en">Achievements &amp; recognition</span></h2>
     <div class="award reveal">
       <div class="medal"><svg width="44" height="44"><use href="#i-award"/></svg></div>
@@ -453,7 +502,6 @@ Anta Top — IT Support · Toronto, ON
 <!-- ============ CONTACT ============ -->
 <section id="contact">
   <div class="wrap">
-    <span class="kicker">05 · Contact</span>
     <h2><span lang="fr">Travaillons ensemble</span><span lang="en">Let's work together</span></h2>
     <div class="contact-card reveal">
       <div>
